@@ -1,10 +1,12 @@
 # SonoLamp
 
-Training, evaluation, and inference code for **SonoLamp**, a cross-modal knowledge distillation framework that estimates anterior chamber angle-closure risk and central anterior chamber depth (ACD) from a single frontal slit-lamp anterior-segment photograph (ASP).
+Training, evaluation, and inference code for **SonoLamp** (*Ultrasound-free angle-closure assessment and iridotomy decision support from slit-lamp photographs via cross-modal deep learning*), a cross-modal knowledge distillation framework that estimates anterior chamber angle-closure risk and central anterior chamber depth (ACD) from a single frontal slit-lamp anterior-segment photograph (ASP).
 
 ## Environment
 
-Tested with Python 3.10 and PyTorch 2.5.1:
+Tested on Ubuntu 20.04.4 LTS with Python 3.11.0, PyTorch 2.5.1 (CUDA 12.1), TorchVision 0.20.1, NumPy 1.26.4, scikit-learn 1.4.2, and Pillow 10.2.0. Models were trained on an NVIDIA A800 (80 GB) GPU; inference runs on either GPU or CPU.
+
+Install dependencies (typically completes within a few minutes):
 
 ```bash
 pip install -r requirements.txt
@@ -110,10 +112,8 @@ python infer.py \
   --acd-ckpt checkpoints/acd.pt
 ```
 
-## Model Weights
-
-Trained model weights are available for non-commercial academic research upon reasonable request to the corresponding authors.
+Inference prints JSON output (and optionally saves it via `--output-json`) containing the calibrated multi-quadrant closure probability, risk category (`low`, `intermediate`, or `high`), and estimated central ACD in millimetres (<1 s per image on GPU).
 
 ## License
 
-MIT License.
+This project is licensed under the MIT License — see [LICENSE](LICENSE) for details.
